@@ -1,0 +1,28 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  title       String
+  type        String   // "Apartment", "Plot", "Commercial"
+  price       String   // e.g., "1.2 Cr", "On Request"
+  location    String   // e.g., "Sector 24", "M3M"
+  size        String   // e.g., "3 BHK", "250 Gaj", "8 Marla"
+  isFeatured  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Lead {
+  id          String   @id @default(uuid())
+  name        String
+  phone       String
+  propertyId  String?
+  message     String?
+  createdAt   DateTime @default(now())
+}
